@@ -1,0 +1,17 @@
+.header {
+    background-image: url('../../../public/Header.jpg');
+    background-blend-mode: darken;
+    background-color: #0005;
+    height: 300px;
+    width: 100vw;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+.header-txt {
+    width: 60%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.500);
+}
