@@ -21,7 +21,7 @@ function Card({image,title,ingredients,price}) {
             </div>
             <div className='card-buttons'>
                 <button className='button--alt'><i class="fa-solid fa-eye"></i>Ver más</button>
-                <button><i class="fa-solid fa-cart-plus"></i>Añadir</button>
+                <button><i className="fa-solid fa-cart-plus"></i>Añadir</button>
             </div>
         </div>
     )

@@ -1,9 +1,9 @@
 .header {
-    background-image: url('../../../public/Header.jpg');
+    background-image: url('../../../Header.jpg');
     background-blend-mode: darken;
     background-color: #0005;
     height: 300px;
-    width: 100vw;
+    /*width: 100vw;*/
     text-align: center;
     display: flex;
     flex-direction: column;

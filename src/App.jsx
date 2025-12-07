@@ -1,15 +1,17 @@
-import { useState } from 'react'
 import Nav from './components/Nav.jsx'
 import Home from './components/Home.jsx'
+import Login from './components/Login.jsx'
+import Register from './components/Register.jsx'
 import Footer from './components/Footer.jsx'
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <>
     <Nav />
-    <Home />
+    {/*<Home />
+    <Login />*/}
+    <Register />
     <Footer />
     </>
   )
