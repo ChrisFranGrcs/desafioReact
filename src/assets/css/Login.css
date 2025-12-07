@@ -3,10 +3,26 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 20px;
     height: 85vh;
 }
 form {
     display: flex;
     flex-direction: column;
     align-items: end;
+    gap: 8px;
+}
+input {
+    border-radius: 5px;
+}
+
+.field--wrong {
+    border-color: tomato;
+}
+
+.green {
+    color:green;
+}
+.red {
+    color:red;
 }

@@ -9,9 +9,9 @@ function App() {
   return (
     <>
     <Nav />
-    {/*<Home />
-    <Login />*/}
-    <Register />
+    {/*<Home />*/}
+    <Login />
+    {/*<Register />*/}
     <Footer />
     </>
   )
