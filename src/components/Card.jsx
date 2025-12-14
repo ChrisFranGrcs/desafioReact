@@ -1,6 +1,6 @@
 import '../assets/css/Card.css'
 
-function Card({image,title,ingredients,price}) {
+function Card({image,desc,title,ingredients,price}) {
     let chilePeso = new Intl.NumberFormat(
     "es-CL",
     {style: "currency",
@@ -11,12 +11,13 @@ function Card({image,title,ingredients,price}) {
             <div className="card-image">
                 <img src={image} ></img>
             </div>
-            <div>
+            <div className='card-body'>
                 <h2>{title}</h2>
+                <p className='desc'>{desc}</p>
                 <h3>Ingredientes:</h3>
-                <p className="card-ingredients">{ingredients.map((ingredient,i) => {
-                    return <><span key={i}>{ingredient}</span></>
-                })}</p>
+                <ul className="card-ingredients">{ingredients.map((ingredient,i) => {
+                    return <><li key={i}>{ingredient}</li></>
+                })}</ul>
                 <p>{chilePeso.format(price)}</p>
             </div>
             <div className='card-buttons'>

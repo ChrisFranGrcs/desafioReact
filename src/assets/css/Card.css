@@ -9,17 +9,29 @@
 .card-ingredients {
     display: flex;
     gap: 4px;
+    justify-content: center;
+}
+.card-ingredients li {
+    list-style: none;
 }
 .card-image {
     flex: 2;
 }
+.card-body {
+    flex: 4;
+}
 .card-image img {
     width: 100%;
+}
+.card .desc {
+    text-align:left;
 }
 .card-buttons {
     display: flex;
     justify-content: space-around;
+    align-items: center;
     width: 100%;
+    flex: 1;
 }
 .button--alt {
     background-color: #f9f9f9;
