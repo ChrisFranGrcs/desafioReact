@@ -1,12 +1,10 @@
+import chilePeso from '../utils/formatoMoneda';
 import '../assets/css/Nav.css'
+
 function Nav() {
     const TOTAL = 25000;
     const TOKEN = false;
-    let chilePeso = new Intl.NumberFormat(
-    "es-CL",
-    {style: "currency",
-    currency: "CLP"}
-    );
+
     return(
         <>
         <nav className="navBar dark">

@@ -1,11 +1,8 @@
 import '../assets/css/Card.css'
+import chilePeso from '../utils/formatoMoneda.js'
 
 function Card({image,desc,title,ingredients,price}) {
-    let chilePeso = new Intl.NumberFormat(
-    "es-CL",
-    {style: "currency",
-    currency: "CLP"}
-    );
+    
     return (
         <div className="card">
             <div className="card-image">
