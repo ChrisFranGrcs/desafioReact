@@ -4,6 +4,7 @@ import Login from './components/Login.jsx'
 import Register from './components/Register.jsx'
 import Cart from'./components/Cart.jsx'
 import Footer from './components/Footer.jsx'
+import Pizza from './components/Pizza.jsx'
 
 function App() {
 
@@ -13,7 +14,8 @@ function App() {
     {/*<Home />*/}
     {/*<Login />*/}
     {/*<Register />*/}
-    <Cart />
+    {/*<Cart />*/}
+    <Pizza/>
     <Footer />
     </>
   )

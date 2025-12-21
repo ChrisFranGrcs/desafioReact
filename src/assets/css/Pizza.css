@@ -1,0 +1,24 @@
+.pizza-cont {
+    display: flex;
+    justify-content: space-evenly;
+    padding: 25px;
+    gap: 5px;
+    height: 77vh;
+}
+.pizza-preview {
+    padding: 15px;
+}
+.pizza-preview img {
+    width: 500px;
+}
+.pizza-data {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-left: 10px;
+}
+.pizza-buttons {
+    display: flex;
+    justify-content: end;
+    padding-right: 20%;
+}
