@@ -1,21 +1,50 @@
 import Nav from './components/Nav.jsx'
-import Home from './components/Home.jsx'
-import Login from './components/Login.jsx'
-import Register from './components/Register.jsx'
-import Cart from'./components/Cart.jsx'
+import Home from './components/pages/Home.jsx'
+import Login from './components/pages/Login.jsx'
+import Register from './components/pages/Register.jsx'
+import Cart from'./components/pages/Cart.jsx'
 import Footer from './components/Footer.jsx'
-import Pizza from './components/Pizza.jsx'
+import Pizza from './components/pages/Pizza.jsx'
+import { Route, Routes } from 'react-router-dom'
+
 
 function App() {
 
   return (
     <>
     <Nav />
-    {/*<Home />*/}
-    {/*<Login />*/}
-    {/*<Register />*/}
-    {/*<Cart />*/}
-    <Pizza/>
+    <Routes>
+      <Route
+        path='/'
+        element={<Home />}  
+      />
+      <Route
+        path='/Login'
+        element={<Login />}  
+      />
+      <Route
+        path='/Register'
+        element={<Register />}  
+      />
+      {/*<Route
+        path='/Profile'
+        element={<Profile />}  
+      />*/}
+      <Route
+        path='/Cart'
+        element={<Cart />}  
+      />
+      <Route
+        path='/pizza/p001'
+        element={<Pizza />}  
+      />
+      {/*<Route
+        path='/404'
+        element={<NotFound />}  
+      />*/}
+
+    </Routes>
+    {/*<Pizza/>*/}
     <Footer />
     </>
   )
