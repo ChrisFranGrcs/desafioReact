@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useEffect } from "react";
-import '../assets/css/Pizza.css'
-import chilePeso from "../utils/formatoMoneda";
+import '/src/assets/css/Pizza.css'
+import chilePeso from "../../utils/formatoMoneda";
 
 
 function Pizza() {

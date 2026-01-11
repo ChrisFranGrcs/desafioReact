@@ -1,6 +1,6 @@
 import { useState } from "react"
-import Message from "./Message"
-import '../assets/css/Login.css'
+import Message from "../Message"
+import '../../assets/css/Login.css'
 
 function Login() {
     const [error,setError] = useState(0);

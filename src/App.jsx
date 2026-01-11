@@ -5,8 +5,10 @@ import Register from './components/pages/Register.jsx'
 import Cart from'./components/pages/Cart.jsx'
 import Footer from './components/Footer.jsx'
 import Pizza from './components/pages/Pizza.jsx'
+import Profile from './components/pages/Profile.jsx'
+import NotFound from './components/pages/NotFound.jsx'
 import { Route, Routes } from 'react-router-dom'
-
+import './index.css'
 
 function App() {
 
@@ -26,10 +28,10 @@ function App() {
         path='/Register'
         element={<Register />}  
       />
-      {/*<Route
+      <Route
         path='/Profile'
         element={<Profile />}  
-      />*/}
+      />
       <Route
         path='/Cart'
         element={<Cart />}  
@@ -38,10 +40,10 @@ function App() {
         path='/pizza/p001'
         element={<Pizza />}  
       />
-      {/*<Route
+      <Route
         path='/404'
         element={<NotFound />}  
-      />*/}
+      />
 
     </Routes>
     {/*<Pizza/>*/}

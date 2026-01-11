@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import {pizzaCart} from '../utils/pizzas.js'
-import chilePeso from '../utils/formatoMoneda.js'
-import '../assets/css/Cart.css'
+import {pizzaCart} from '../../utils/pizzas.js'
+import chilePeso from '../../utils/formatoMoneda.js'
+import '../../assets/css/Cart.css'
 
 function Cart() {
     const [cartList,setCartList] = useState(pizzaCart);

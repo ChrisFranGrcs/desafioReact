@@ -1,0 +1,20 @@
+.cont-Profile {
+    height: 85vh;
+}
+.username {
+    padding: 30px;
+}
+.cont-user {
+    display: flex;
+    justify-content: space-around;
+    padding: 30px;
+}
+.profile-image {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.userImage {
+    width:200px;
+    border-radius: 30px;
+}

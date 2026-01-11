@@ -1,6 +1,6 @@
-import Header from './Header.jsx'
-import Card from './Card.jsx'
-import '../assets/css/Home.css'
+import Header from '../Header.jsx'
+import Card from '../Card.jsx'
+import '../../assets/css/Home.css'
 import { useEffect, useState } from 'react';
 //import {pizzas} from '../utils/pizzas.js'
 
