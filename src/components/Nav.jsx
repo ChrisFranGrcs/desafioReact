@@ -2,13 +2,12 @@ import chilePeso from '../utils/formatoMoneda';
 import '../assets/css/Nav.css'
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useContext } from 'react';
+import { CartContext } from './CartContext';
 
 function Nav() {
-    const TOTAL = 25000;
+    const {total} = useContext(CartContext);
     const TOKEN = false;
-    const [title,setTitle] = useState('desafio-react');
-
-    useEffect(()=>{document.title = title},[title]);
 
     return(
         <>
@@ -29,7 +28,7 @@ function Nav() {
                 }
             </div>
             <div className='navBar-total'>
-                <Link to="/Cart"><button><i className="fa-solid fa-cart-shopping"></i>Total: {chilePeso.format(TOTAL)}</button></Link>
+                <Link to="/Cart"><button><i className="fa-solid fa-cart-shopping"></i>Total: {chilePeso.format(total)}</button></Link>
             </div>
         </nav>
         </>

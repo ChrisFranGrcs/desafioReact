@@ -1,20 +1,18 @@
 import Header from '../Header.jsx'
 import Card from '../Card.jsx'
 import '../../assets/css/Home.css'
-import { useEffect, useState } from 'react';
-//import {pizzas} from '../utils/pizzas.js'
+import { useEffect, useContext } from 'react';
+import { CartContext } from '../CartContext.jsx';
+import { PizzaContext } from '../PizzaContext.jsx';
 
 function Home() {
-    const [pizzas,setPizzas] = useState([]);
-
+    const { cartList, setTotal} = useContext(CartContext);
+    const { pizzas } = useContext(PizzaContext);
     
     useEffect(()=> {
-        async function getApi() {
-        const res = await fetch('http://localhost:5000/api/pizzas');
-        const data = await res.json();
-        setPizzas(data);
-        }
-        getApi()},[]);
+        let cuentaTotal = cartList.reduce((lastTotal, item) => lastTotal + item.price * item.count, 0);
+        setTotal(cuentaTotal);
+    },[cartList, setTotal]);
     return (
         <>
         <Header />
@@ -22,6 +20,7 @@ function Home() {
             {pizzas.map((pizza)=> {
                 return (
                     <Card key={pizza.id}
+                        id={pizza.id}
                         image={pizza.img}
                         title={pizza.name}
                         desc={pizza.desc}

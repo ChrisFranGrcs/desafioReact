@@ -23,7 +23,9 @@
     border-color: forestgreen;
     width: 40px;
 }
-
 .cart-item .btn-minus {
     border-color: red;
+}
+.pay-btn {
+    margin-bottom: 15px;
 }
