@@ -1,15 +1,17 @@
 import { useState } from "react"
 import { useEffect } from "react";
+import { useParams } from "react-router-dom";
 import '/src/assets/css/Pizza.css'
 import chilePeso from "../../utils/formatoMoneda";
 
 
 function Pizza() {
     const [pizza,setPizza] = useState({});
+    const {pizzaId} = useParams();
     useEffect(()=>
         {
             async function getApi() {
-            const res = await fetch('http://localhost:5000/api/pizzas/p001');
+            const res = await fetch(`http://localhost:5000/api/pizzas/${pizzaId}`);
             const data = await res.json();
             setPizza(data);
         }

@@ -1,10 +1,13 @@
 import '../assets/css/Card.css'
 import chilePeso from '../utils/formatoMoneda.js'
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { CartContext } from './CartContext.jsx';
+import { PizzaContext } from './PizzaContext.jsx';
+import { useNavigate } from 'react-router-dom'; 
 
 function Card({ id, image, desc, title, ingredients, price }) {
     const { setCartList } = useContext(CartContext);
+    const { pizzaId, setPizzaId } = useContext(PizzaContext);
 
     const addItem = () => {
         setCartList((lastCart) => {
@@ -18,6 +21,14 @@ function Card({ id, image, desc, title, ingredients, price }) {
             }
         });
     };
+
+    const navigate = useNavigate(); 
+
+    const toPizza = () => {
+        setPizzaId(id);
+        console.log(pizzaId);
+        navigate(`/pizza/${id}`);
+    }
 
     return (
         <div className="card">
@@ -34,7 +45,7 @@ function Card({ id, image, desc, title, ingredients, price }) {
                 <p>{chilePeso.format(price)}</p>
             </div>
             <div className='card-buttons'>
-                <button className='button--alt'><i class="fa-solid fa-eye" ></i>Ver más</button>
+                <button className='button--alt' onClick={toPizza}><i class="fa-solid fa-eye" ></i>Ver más</button>
                 <button onClick={addItem}><i className="fa-solid fa-cart-plus"></i>Añadir</button>
             </div>
         </div>

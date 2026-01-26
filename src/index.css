@@ -61,6 +61,10 @@ button:focus-visible {
   font-weight: 300;
 }
 
+.current {
+  color: grey;
+}
+
 /*@media (prefers-color-scheme: light) {
   :root {
     color: #213547;

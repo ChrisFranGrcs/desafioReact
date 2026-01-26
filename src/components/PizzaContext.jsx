@@ -4,6 +4,7 @@ export const PizzaContext = createContext();
 
 const PizzaProvider = ({ children }) => {
     const [pizzas, setPizzas] = useState([]);
+    const [pizzaId, setPizzaId] = useState("");
 
     useEffect(() => {
         async function getApi() {
@@ -15,7 +16,7 @@ const PizzaProvider = ({ children }) => {
     });
 
     return (
-        <PizzaContext.Provider value={{ pizzas}}>
+        <PizzaContext.Provider value={{ pizzas, pizzaId, setPizzaId}}>
             {children}
         </PizzaContext.Provider>
     )

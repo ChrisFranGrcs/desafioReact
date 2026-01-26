@@ -1,10 +1,13 @@
 import chilePeso from '../../utils/formatoMoneda.js';
 import { useContext, useEffect } from 'react';
 import { CartContext } from '../CartContext.jsx';
+import { UserContext } from '../UserContext.jsx';
 import '../../assets/css/Cart.css';
+
 
 function Cart() {
     const { cartList, setCartList, total, setTotal } = useContext(CartContext);
+    const { userToken } = useContext(UserContext)
 
     const removeItem = (removed) => {
         setCartList((lastCart) => lastCart.map(item =>
@@ -45,7 +48,7 @@ function Cart() {
                 })}
             </div>
             <h2>Total: {chilePeso.format(total)}</h2>
-            <button className='pay-btn'>Pagar</button>
+            {userToken === true ? <button className='pay-btn'>Pagar</button>:<></>}
         </div>
     </>)
 
