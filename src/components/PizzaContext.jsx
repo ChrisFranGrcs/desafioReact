@@ -13,7 +13,7 @@ const PizzaProvider = ({ children }) => {
             setPizzas(data);
         }
         getApi()
-    });
+    },[]);
 
     return (
         <PizzaContext.Provider value={{ pizzas, pizzaId, setPizzaId}}>
