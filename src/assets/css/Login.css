@@ -12,6 +12,9 @@ form {
     align-items: end;
     gap: 8px;
 }
+form button {
+    align-self: center;
+}
 input {
     border-radius: 5px;
 }
