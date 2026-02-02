@@ -7,12 +7,12 @@ import '../../assets/css/Cart.css';
 
 function Cart() {
     const { cartList, setCartList, total, setTotal } = useContext(CartContext);
-    const { userToken } = useContext(UserContext)
+    const { userToken, getUserProfile, user } = useContext(UserContext)
 
     const removeItem = (removed) => {
         setCartList((lastCart) => lastCart.map(item =>
             item.id === removed.id ? { ...item, count: item.count - 1 } : item).filter((item) =>
-                    item.count > 0)
+                item.count > 0)
         );
     }
     const addItem = (added) => {
@@ -20,11 +20,28 @@ function Cart() {
             item.id === added.id ? { ...item, count: item.count + 1 } : item)
         );
     }
+    const handleCheckout = async () => {
+        
+        const response = await fetch("http://localhost:5000/api/checkouts", {
+            method: 'POST',
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${userToken}`
+            },
+            body: JSON.stringify({ "cart": cartList })
+        })
 
-    useEffect(()=>{
+        const data = await response.json();
+        alert(data?.error || 'Compra Realizada!');
+    };
+    useEffect(() => {
+        getUserProfile(userToken);
+    }, []);
+
+    useEffect(() => {
         let cuentaTotal = cartList.reduce((lastTotal, item) => lastTotal + item.price * item.count, 0);
         setTotal(cuentaTotal);
-    },[cartList, setTotal]);
+    }, [cartList, setTotal]);
 
     return (<>
         <div className='cont'>
@@ -48,7 +65,7 @@ function Cart() {
                 })}
             </div>
             <h2>Total: {chilePeso.format(total)}</h2>
-            {userToken === true ? <button className='pay-btn'>Pagar</button>:<></>}
+            {userToken != undefined ? <button type='submit' onClick={handleCheckout} className='pay-btn'>Pagar</button> : <></>}
         </div>
     </>)
 

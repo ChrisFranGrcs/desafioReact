@@ -1,5 +1,12 @@
+import { useContext, useEffect } from 'react'
 import '../../assets/css/Profile.css'
+import { UserContext } from '../UserContext'
 function Profile() {
+    const {userToken, user, getUserProfile, userLogout} = useContext(UserContext);
+
+    useEffect(() => {
+        getUserProfile(userToken);
+    },[]);
 
     return (
         <div className='cont-Profile'>
@@ -9,8 +16,8 @@ function Profile() {
                     <img className="userImage" src="/user-2517433_640.png"></img>
                     <button>Cambiar imagen de perfil</button>
                 </div>
-                <h3>Email: Jul10@blabla.com</h3>
-                <button>Cerrar sesión</button>
+                <h3>Email: {user.email}</h3>
+                <button onClick={userLogout}>Cerrar sesión</button>
             </div>
         </div>
     )

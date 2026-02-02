@@ -17,7 +17,7 @@ function Nav() {
                 <h1 className='lgTxt'>Pizzería Mamma Mia</h1>
                 <NavLink className={setActiveClass} to="/"><button><i className="fa-solid fa-pizza-slice"></i>Home</button></NavLink>
                 { 
-                userToken === false ? 
+                userToken === undefined ? 
                 <>
                 <Link to="/Login"><button><i className="fa-solid fa-lock"></i>Login</button></Link>
                 <Link to="/Register"><button><i className="fa-regular fa-user"></i>Register</button></Link>
